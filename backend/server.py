@@ -59,7 +59,7 @@ class Task(BaseModel):
     status: TaskStatus = TaskStatus.TODO
     category: Optional[str] = None  # Category ID
     priority: TaskPriority = TaskPriority.MEDIUM
-    due_date: Optional[date] = None
+    due_date: Optional[str] = None  # Store as string for MongoDB compatibility
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 

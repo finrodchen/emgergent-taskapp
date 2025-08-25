@@ -68,7 +68,7 @@ class TaskCreate(BaseModel):
     description: Optional[str] = ""
     category: Optional[str] = None
     priority: TaskPriority = TaskPriority.MEDIUM
-    due_date: Optional[date] = None
+    due_date: Optional[str] = None  # Store as string
 
 class TaskUpdate(BaseModel):
     title: Optional[str] = None

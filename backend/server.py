@@ -201,10 +201,11 @@ async def get_task_stats():
     # High priority tasks
     high_priority_tasks = await db.tasks.count_documents({"priority": TaskPriority.HIGH, "status": {"$ne": TaskStatus.COMPLETED}})
     
-    # Overdue tasks
-    today = date.today()
+    # Overdue tasks (comparing string dates)
+    from datetime import date
+    today = date.today().isoformat()
     overdue_tasks = await db.tasks.count_documents({
-        "due_date": {"$lt": today},
+        "due_date": {"$lt": today, "$ne": None},
         "status": {"$ne": TaskStatus.COMPLETED}
     })
     

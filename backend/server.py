@@ -76,7 +76,7 @@ class TaskUpdate(BaseModel):
     status: Optional[TaskStatus] = None
     category: Optional[str] = None
     priority: Optional[TaskPriority] = None
-    due_date: Optional[date] = None
+    due_date: Optional[str] = None  # Store as string
 
 class TaskWithCategory(BaseModel):
     task: Task
